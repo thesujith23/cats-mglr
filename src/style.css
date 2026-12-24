@@ -7532,6 +7532,10 @@ html {
   font-size: 0.86rem;
 }
 
+.svc-mobile-cards {
+  display: none;
+}
+
 .svc-panel__meta {
   display: flex;
   flex-wrap: wrap;
@@ -7614,41 +7618,73 @@ html {
 }
 
 @media (max-width: 760px) {
-  .svc-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .svc-desk,
+  .svc-onsite { display: none; }
+
+  .svc-mobile-cards {
+    display: grid;
+    gap: 10px;
+  }
+
+  .svc-mobile-card {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 20px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #45454c;
+    border-radius: 16px;
+    background: var(--ink-2);
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .svc-mobile-card:hover,
+  .svc-mobile-card:focus-visible {
+    border-color: var(--yellow);
+    background: #34343b;
+  }
+
+  .svc-mobile-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .svc-mobile-card span {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .svc-mobile-card strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .svc-mobile-card small {
+    color: #c9c3b9;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .svc-mobile-card__arrow,
+  .svc-mobile-visit .icon { color: var(--yellow); }
+
+  .svc-mobile-visit {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    padding: 12px;
-  }
-
-  .svc-tab.is-active { transform: none; }
-
-  .svc-panel {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .svc-panel__body {
-    order: 0;
-    padding: 20px 16px;
-  }
-
-  .svc-panel__body h3 {
-    font-size: clamp(1.45rem, 5.5vw, 1.9rem);
-  }
-
-  .svc-panel__media {
-    order: 1;
-    width: 100%;
-    min-height: 0;
-    max-height: 180px;
-    aspect-ratio: 16 / 7;
-    border-right: 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 0;
-  }
-
-  .svc-panel__list {
-    grid-template-columns: 1fr;
+    justify-self: start;
+    min-height: 44px;
+    color: #fff;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
