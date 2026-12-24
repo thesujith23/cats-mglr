@@ -32,19 +32,19 @@ function makeScreenTexture() {
   ctx.fillRect(0, 0, 640, 400);
 
   // top bar
-  ctx.fillStyle = "#12224A";
+  ctx.fillStyle = "#28282F";
   rr(ctx, 24, 22, 592, 48, 15);
   ctx.fill();
-  ["#FF6A4D", "#F7941D", "#35C3EE"].forEach((color, i) => {
+  ["#3D7EBF", "#F0941F", "#F0941F"].forEach((color, i) => {
     ctx.beginPath();
     ctx.arc(56 + i * 26, 46, 6.5, 0, TAU);
     ctx.fillStyle = color;
     ctx.fill();
   });
-  ctx.fillStyle = "#FAFBFF";
+  ctx.fillStyle = "#FFFBF3";
   ctx.font = "700 21px sans-serif";
   ctx.fillText("R.N Technologies", 140, 53);
-  ctx.fillStyle = "#35C3EE";
+  ctx.fillStyle = "#F0941F";
   rr(ctx, 530, 36, 64, 20, 10);
   ctx.fill();
 
@@ -55,7 +55,7 @@ function makeScreenTexture() {
   rr(ctx, 478, 96, 128, 276, 20);
   ctx.fill();
 
-  ctx.fillStyle = "#2F6BFF";
+  ctx.fillStyle = "#C63D28";
   rr(ctx, 50, 114, 52, 12, 6);
   ctx.fill();
   ctx.fillStyle = "rgba(42,26,65,.35)";
@@ -63,16 +63,16 @@ function makeScreenTexture() {
     rr(ctx, 50, 146 + i * 28, i === 3 ? 58 : 88, 9, 4.5);
     ctx.fill();
   }
-  ctx.fillStyle = "#FF6A4D";
+  ctx.fillStyle = "#3D7EBF";
   for (let i = 0; i < 4; i++) {
     rr(ctx, 504, 120 + i * 36, 78, 22, 8);
     ctx.fill();
-    ctx.fillStyle = i % 2 === 0 ? "#FF6A4D" : "#F7941D";
+    ctx.fillStyle = i % 2 === 0 ? "#3D7EBF" : "#F0941F";
   }
-  ctx.fillStyle = "#12224A";
+  ctx.fillStyle = "#28282F";
   rr(ctx, 50, 316, 80, 36, 12);
   ctx.fill();
-  ctx.fillStyle = "#35C3EE";
+  ctx.fillStyle = "#F0941F";
   rr(ctx, 494, 316, 80, 36, 12);
   ctx.fill();
 
@@ -96,25 +96,25 @@ function makeSheetTexture(variant = "top") {
   c.height = 340;
   const ctx = c.getContext("2d");
 
-  ctx.fillStyle = "#FAFBFF";
+  ctx.fillStyle = "#FFFBF3";
   ctx.fillRect(0, 0, 360, 340);
 
   if (variant === "top") {
-    ctx.fillStyle = "#35C3EE";
+    ctx.fillStyle = "#F0941F";
     rr(ctx, 28, 28, 158, 150, 22);
     ctx.fill();
-    ctx.fillStyle = "#12224A";
+    ctx.fillStyle = "#28282F";
     ctx.font = "800 36px sans-serif";
     ctx.fillText("PRINT", 46, 96);
     ctx.fillText("HAPPY", 46, 140);
 
-    ctx.fillStyle = "#FF6A4D";
+    ctx.fillStyle = "#3D7EBF";
     rr(ctx, 204, 28, 128, 70, 18);
     ctx.fill();
-    ctx.fillStyle = "#F7941D";
+    ctx.fillStyle = "#F0941F";
     rr(ctx, 204, 108, 128, 70, 18);
     ctx.fill();
-    ctx.strokeStyle = "#12224A";
+    ctx.strokeStyle = "#28282F";
     ctx.lineWidth = 10;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -132,13 +132,13 @@ function makeSheetTexture(variant = "top") {
     ctx.fill();
 
     // stripes at the bottom
-    ctx.fillStyle = "#2F6BFF";
+    ctx.fillStyle = "#C63D28";
     rr(ctx, 28, 300, 96, 18, 9);
     ctx.fill();
-    ctx.fillStyle = "#FF6A4D";
+    ctx.fillStyle = "#3D7EBF";
     rr(ctx, 134, 300, 96, 18, 9);
     ctx.fill();
-    ctx.fillStyle = "#F7941D";
+    ctx.fillStyle = "#F0941F";
     rr(ctx, 240, 300, 92, 18, 9);
     ctx.fill();
   }
@@ -154,18 +154,18 @@ function makeSheetStripeTexture() {
   c.width = 128;
   c.height = 512;
   const ctx = c.getContext("2d");
-  ctx.fillStyle = "#FAFBFF";
+  ctx.fillStyle = "#FFFBF3";
   ctx.fillRect(0, 0, 128, 512);
-  ctx.fillStyle = "#2F6BFF";
+  ctx.fillStyle = "#C63D28";
   rr(ctx, 26, 48, 76, 16, 8);
   ctx.fill();
-  ctx.fillStyle = "#35C3EE";
+  ctx.fillStyle = "#F0941F";
   rr(ctx, 26, 86, 76, 26, 10);
   ctx.fill();
-  ctx.fillStyle = "#FF6A4D";
+  ctx.fillStyle = "#3D7EBF";
   rr(ctx, 26, 132, 50, 26, 10);
   ctx.fill();
-  ctx.fillStyle = "#F7941D";
+  ctx.fillStyle = "#F0941F";
   rr(ctx, 26, 178, 76, 26, 10);
   ctx.fill();
   ctx.fillStyle = "rgba(42,26,65,.25)";
@@ -245,7 +245,9 @@ export function initHeroScene(stage) {
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const DPR_CAP = 2;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const DPR_CAP = coarsePointer ? 1.25 : 1.75;
+  let heroHeight = 800;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_CAP));
   renderer.setClearColor(0x000000, 0);
 
@@ -256,14 +258,14 @@ export function initHeroScene(stage) {
   camera.lookAt(0, -0.15, 0);
 
   /* ---------- lights ---------- */
-  const hemi = new THREE.HemisphereLight(0xe4f7ff, 0x1a2c63, 1.35);
+  const hemi = new THREE.HemisphereLight(0xfff3e2, 0x2a2224, 1.35);
   scene.add(hemi);
 
   const key = new THREE.DirectionalLight(0xffffff, 2.35);
   key.position.set(-4.5, 7, 8);
   scene.add(key);
 
-  const rim = new THREE.DirectionalLight(0x54e3ff, 1.7);
+  const rim = new THREE.DirectionalLight(0xffb347, 1.7);
   rim.position.set(6, 4, -5);
   scene.add(rim);
 
@@ -271,27 +273,27 @@ export function initHeroScene(stage) {
   warm.position.set(-4.5, 2.4, 4.5);
   scene.add(warm);
 
-  const pink = new THREE.PointLight(0xff4f87, 20, 14, 2);
+  const pink = new THREE.PointLight(0x3d7ebf, 20, 14, 2);
   pink.position.set(4.5, -0.4, 4.5);
   scene.add(pink);
 
   /* ---------- materials ---------- */
   const M = {
-    shell: std(0xe8efff, { roughness: 0.32, metalness: 0.22 }),
-    navy: std(0x142c59, { roughness: 0.42, metalness: 0.18 }),
-    navyDark: std(0x0c1b33, { roughness: 0.5, metalness: 0.12 }),
-    blue: std(0x2b50f2, { roughness: 0.36, metalness: 0.12 }),
-    blueLight: std(0x4568ff, { roughness: 0.48, metalness: 0.05 }),
-    cyan: std(0x54d9f5, { roughness: 0.36, metalness: 0.1 }),
-    yellow: std(0xffd447, { roughness: 0.4, metalness: 0.06 }),
-    pink: std(0xff4f87, { roughness: 0.38, metalness: 0.08 }),
-    key: std(0x26447d, { roughness: 0.55, metalness: 0.1 }),
-    rubber: std(0x091833, { roughness: 0.72, metalness: 0.05 }),
-    ink: new THREE.MeshBasicMaterial({ color: 0x0c1b33 }),
+    shell: std(0xfff6ea, { roughness: 0.32, metalness: 0.22 }),
+    navy: std(0x2a2a33, { roughness: 0.42, metalness: 0.18 }),
+    navyDark: std(0x1a1a20, { roughness: 0.5, metalness: 0.12 }),
+    blue: std(0xc63d28, { roughness: 0.36, metalness: 0.12 }),
+    blueLight: std(0xe2604f, { roughness: 0.48, metalness: 0.05 }),
+    cyan: std(0xf0941f, { roughness: 0.36, metalness: 0.1 }),
+    yellow: std(0xf0941f, { roughness: 0.4, metalness: 0.06 }),
+    pink: std(0x3d7ebf, { roughness: 0.38, metalness: 0.08 }),
+    key: std(0x3a3a44, { roughness: 0.55, metalness: 0.1 }),
+    rubber: std(0x15151a, { roughness: 0.72, metalness: 0.05 }),
+    ink: new THREE.MeshBasicMaterial({ color: 0x1a1a20 }),
     whiteBasic: new THREE.MeshBasicMaterial({ color: 0xffffff }),
-    cheek: new THREE.MeshBasicMaterial({ color: 0xff6b9d, transparent: true, opacity: 0.72 }),
-    halo: new THREE.MeshBasicMaterial({ color: 0x54d9f5, transparent: true, opacity: 0.55 }),
-    haloSoft: new THREE.MeshBasicMaterial({ color: 0xffd447, transparent: true, opacity: 0.34 }),
+    cheek: new THREE.MeshBasicMaterial({ color: 0xff8a6b, transparent: true, opacity: 0.72 }),
+    halo: new THREE.MeshBasicMaterial({ color: 0xf0941f, transparent: true, opacity: 0.55 }),
+    haloSoft: new THREE.MeshBasicMaterial({ color: 0xf0941f, transparent: true, opacity: 0.34 }),
   };
 
   /* ---------- groups ---------- */
@@ -331,6 +333,20 @@ export function initHeroScene(stage) {
       depthWrite: false,
     })
   );
+  // Soft contact shadows anchor each device to the top of the platform.
+  for (const [x, z, width, depth, angle] of [
+    [-1.28, 0.22, 2.7, 1.9, 0.3],
+    [1.62, -0.5, 2.1, 1.65, -0.38],
+    [-0.62, 1.08, 1.5, 0.7, 0.34],
+  ]) {
+    const contact = new THREE.Mesh(
+      new THREE.PlaneGeometry(width, depth),
+      new THREE.MeshBasicMaterial({ map: shadowPlane.material.map, transparent: true, opacity: 0.5, depthWrite: false })
+    );
+    contact.rotation.set(-Math.PI / 2, 0, angle);
+    contact.position.set(x, -1.598, z);
+    rig.add(contact);
+  }
   shadowPlane.rotation.x = -Math.PI / 2;
   shadowPlane.position.set(0.2, -2.08, 0.3);
   world.add(shadowPlane);
@@ -399,7 +415,7 @@ export function initHeroScene(stage) {
     map: makeScreenTexture(),
     roughness: 0.28,
     metalness: 0.0,
-    emissive: 0x8feaf2,
+    emissive: 0xffe0a3,
     emissiveIntensity: 0.28,
   });
   screenMat.emissiveMap = screenMat.map;
@@ -620,7 +636,7 @@ export function initHeroScene(stage) {
   addFloater(ballWhite, [-2.38, -0.5, 1.5], { amp: 0.08, speed: 1.3, phase: 2.1, spinY: 0.3 });
 
   // pink octahedron
-  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), std(0xff4f87, { roughness: 0.28, flatShading: true }));
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), std(0x3d7ebf, { roughness: 0.28, flatShading: true }));
   addFloater(gem, [-1.82, 1.62, -0.55], { amp: 0.12, speed: 0.8, phase: 0.3, spinX: 0.5, spinY: 0.6, spinZ: 0.2 });
 
   // cyan small ring
@@ -628,7 +644,7 @@ export function initHeroScene(stage) {
   addFloater(smallRing, [0.25, 1.86, -0.4], { amp: 0.11, speed: 0.9, phase: 1.7, spinX: 0.5, spinY: 0.35 });
 
   // ink drops rising from the cartridge
-  const dropMat = std(0x56dcfa, { roughness: 0.22, metalness: 0.05, emissive: 0x1a8fa0, emissiveIntensity: 0.25 });
+  const dropMat = std(0xf0941f, { roughness: 0.22, metalness: 0.05, emissive: 0x8a5a10, emissiveIntensity: 0.25 });
   [
     [-0.38, 0.0, 1.58, 0.085],
     [-0.14, 0.25, 1.62, 0.06],
@@ -655,9 +671,66 @@ export function initHeroScene(stage) {
   let size = { w: 1, h: 1 };
   let rafId = 0;
   let clockStart = performance.now();
+  let lastFrame = 0;
+  let pausedAt = 0;
+  let focusedDevice = null;
+  const devices = { laptop, printer, cartridge };
+  const baseScales = Object.fromEntries(Object.entries(devices).map(([id, group]) => [id, group.scale.x]));
+  const focusAmounts = { laptop: 0, printer: 0, cartridge: 0 };
+  const focusLight = new THREE.PointLight(0xffd28a, 0, 5, 2);
+  scene.add(focusLight);
+  const focusPosition = new THREE.Vector3();
+  const focusOffset = new THREE.Vector3(0, 1.1, 2);
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc = new THREE.Vector2();
+  let hoveredDevice = null;
+
+  function updateDeviceFocus(blend) {
+    for (const [id, group] of Object.entries(devices)) {
+      const target = focusedDevice === id ? 1 : 0;
+      focusAmounts[id] += (target - focusAmounts[id]) * blend;
+      group.scale.setScalar(baseScales[id] * (1 + focusAmounts[id] * 0.055));
+    }
+    const selected = devices[focusedDevice];
+    if (selected) {
+      selected.getWorldPosition(focusPosition);
+      focusLight.position.copy(focusPosition).add(focusOffset);
+    }
+    focusLight.intensity += ((selected ? 4 : 0) - focusLight.intensity) * blend;
+  }
+
+  stage.addEventListener("hero-device-focus", (event) => {
+    focusedDevice = event.detail;
+    if (reducedMotion) {
+      updateDeviceFocus(1);
+      render();
+    }
+  });
+
+  function setHoveredDevice(id) {
+    if (hoveredDevice === id) return;
+    hoveredDevice = id;
+    stage.dispatchEvent(new CustomEvent("hero-device-hover", { detail: id }));
+  }
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerNdc.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hit = raycaster.intersectObjects(Object.values(devices), true)[0];
+    let object = hit?.object;
+    while (object && !Object.values(devices).includes(object)) object = object.parent;
+    setHoveredDevice(Object.keys(devices).find((id) => devices[id] === object) || null);
+  }, { passive: true });
+  canvas.addEventListener("pointerleave", () => setHoveredDevice(null));
 
   function readPointer(event) {
-    if (!hero) return;
+    if (!hero || event.pointerType === "touch") return;
     const rect = hero.getBoundingClientRect();
     const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
@@ -671,6 +744,7 @@ export function initHeroScene(stage) {
   }
 
   function resize() {
+    heroHeight = Math.max(hero?.offsetHeight || 800, 1);
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     if (!w || !h) return;
@@ -706,16 +780,21 @@ export function initHeroScene(stage) {
   }
 
   function tick(now) {
-    rafId = requestAnimationFrame(tick);
     if (!active) return;
+    rafId = requestAnimationFrame(tick);
+    if (coarsePointer && lastFrame && now - lastFrame < 32) return;
 
     const t = (now - clockStart) / 1000;
-    const scrollProgress = Math.max(0, Math.min(1.25, window.scrollY / Math.max(hero ? hero.offsetHeight : 800, 1)));
+    const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 1 / 60;
+    lastFrame = now;
+    const smoothing = 1 - Math.exp(-dt * 4);
+    updateDeviceFocus(smoothing);
+    const scrollProgress = Math.max(0, Math.min(1.25, window.scrollY / heroHeight));
 
     const goalY = baseRotY + pointer.x * 0.34 + scrollProgress * 0.55;
     const goalX = baseRotX + pointer.y * 0.12 + scrollProgress * 0.11;
-    rigNow.y += (goalY - rigNow.y) * 0.055;
-    rigNow.x += (goalX - rigNow.x) * 0.055;
+    rigNow.y += (goalY - rigNow.y) * smoothing;
+    rigNow.x += (goalX - rigNow.x) * smoothing;
     rig.rotation.y = rigNow.y;
     rig.rotation.x = rigNow.x;
 
@@ -761,7 +840,24 @@ export function initHeroScene(stage) {
     }
     clockStart = performance.now();
     cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(tick);
+    if (active) rafId = requestAnimationFrame(tick);
+  }
+
+  function syncActivity() {
+    const next = inView && !document.hidden;
+    if (next === active) return;
+    active = next;
+    if (!active) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastFrame = 0;
+      pausedAt = performance.now();
+    } else if (!reducedMotion) {
+      if (pausedAt) clockStart += performance.now() - pausedAt;
+      pausedAt = 0;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(tick);
+    }
   }
 
   hero?.addEventListener("pointermove", readPointer, { passive: true });
@@ -776,7 +872,7 @@ export function initHeroScene(stage) {
         entries.forEach((entry) => {
           inView = entry.isIntersecting;
         });
-        active = inView && !document.hidden;
+        syncActivity();
       },
       { rootMargin: "120px 0px 120px 0px", threshold: 0.01 }
     );
@@ -785,7 +881,7 @@ export function initHeroScene(stage) {
 
   // Pause the loop while the tab is hidden; resume it when the tab returns.
   document.addEventListener("visibilitychange", () => {
-    active = inView && !document.hidden;
+    syncActivity();
   });
 
   // First render as soon as possible so the stage never looks empty.

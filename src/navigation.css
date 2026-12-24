@@ -1,0 +1,45 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out 150ms ease both;
+}
+::view-transition-new(root) {
+  animation: page-in 210ms ease both;
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html.internal-arrival.preload-lock,
+html.internal-arrival.preload-lock body,
+html.contact-arrival.preload-lock,
+html.contact-arrival.preload-lock body {
+  overflow: auto !important;
+  visibility: visible !important;
+}
+html.internal-arrival #preloader,
+html.contact-arrival #preloader {
+  display: none !important;
+}
+html.contact-arrival {
+  scroll-behavior: auto !important;
+}
+
+html.page-enter main {
+  animation: page-in 210ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  html.page-enter main {
+    animation: none;
+  }
+}

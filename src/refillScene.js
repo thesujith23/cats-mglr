@@ -69,6 +69,7 @@ const LIQUID_FRAG = /* glsl */ `
 `;
 
 export function initRefillScene(mount, { reducedMotion = false } = {}) {
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   if (!mount) return null;
 
   let renderer;
@@ -101,11 +102,11 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   key.position.set(3.5, 5, 5);
   scene.add(key);
 
-  const rim = new THREE.DirectionalLight(0x5b8cff, 2.6);
+  const rim = new THREE.DirectionalLight(0xe56b52, 2.6);
   rim.position.set(-4, 2.5, -3);
   scene.add(rim);
 
-  const fillLight = new THREE.PointLight(0x35c3ee, 6, 9, 2);
+  const fillLight = new THREE.PointLight(0xf0941f, 6, 9, 2);
   fillLight.position.set(0, 0.1, 2.1);
   scene.add(fillLight);
 
@@ -120,21 +121,21 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   /* ---------------- Pedestal ---------------- */
   const pedestal = new THREE.Mesh(
     new THREE.CylinderGeometry(2.02, 2.14, 0.16, 72),
-    std(0x12224a, { roughness: 0.5, metalness: 0.4 })
+    std(0x28282f, { roughness: 0.5, metalness: 0.4 })
   );
   pedestal.position.y = -1.32;
   world.add(pedestal);
 
   const pedestalTop = new THREE.Mesh(
     new THREE.CylinderGeometry(1.82, 1.82, 0.02, 72),
-    std(0x1e1033, { roughness: 0.65, metalness: 0.25 })
+    std(0x1f1b24, { roughness: 0.65, metalness: 0.25 })
   );
   pedestalTop.position.y = -1.23;
   world.add(pedestalTop);
 
   const pedestalRing = new THREE.Mesh(
     new THREE.TorusGeometry(1.86, 0.022, 12, 110),
-    new THREE.MeshBasicMaterial({ color: 0x35c3ee, transparent: true, opacity: 0.7 })
+    new THREE.MeshBasicMaterial({ color: 0xf0941f, transparent: true, opacity: 0.7 })
   );
   pedestalRing.rotation.x = Math.PI / 2;
   pedestalRing.position.y = -1.228;
@@ -164,11 +165,11 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   const shellMat2 = phys(0x353242, { roughness: 0.44, metalness: 0.22, clearcoat: 0.45 });
   const rubber = std(0x121218, { roughness: 0.85, metalness: 0 });
   const steel = std(0xc9cdd8, { roughness: 0.22, metalness: 0.95 });
-  const coral = phys(0xf7941d, { roughness: 0.34, metalness: 0.14, clearcoat: 0.65 });
-  const tealMat = phys(0x35c3ee, { roughness: 0.3, metalness: 0.14, clearcoat: 0.65 });
+  const coral = phys(0xf0941f, { roughness: 0.34, metalness: 0.14, clearcoat: 0.65 });
+  const tealMat = phys(0xf0941f, { roughness: 0.3, metalness: 0.14, clearcoat: 0.65 });
   const gold = std(0xf2b84b, { roughness: 0.28, metalness: 0.88 });
-  const labelMat = std(0xf3eefc, { roughness: 0.5, metalness: 0 });
-  const glassMat = phys(0xd6efff, {
+  const labelMat = std(0xfbf6ec, { roughness: 0.5, metalness: 0 });
+  const glassMat = phys(0xeef2f6, {
     roughness: 0.04,
     metalness: 0,
     transparent: true,
@@ -264,7 +265,7 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
 
   // Bubbles inside the tank
   const bubbleMat = new THREE.MeshBasicMaterial({
-    color: 0xd6fff6,
+    color: 0xfff0d2,
     transparent: true,
     opacity: 0.62,
     depthWrite: false,
@@ -348,8 +349,8 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
   const pourMat = new THREE.PointsMaterial({
     size: 0.055,
-    map: makeSoftTexture("rgba(180,255,240,1)", "rgba(180,255,240,0)"),
-    color: 0x7dffe6,
+    map: makeSoftTexture("rgba(255,214,150,1)", "rgba(255,214,150,0)"),
+    color: 0xffd27a,
     transparent: true,
     opacity: 0,
     depthWrite: false,
@@ -362,14 +363,14 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   world.add(pour);
 
   /* ---------------- Floating drops ---------------- */
-  const dropMat = phys(0x35c3ee, {
+  const dropMat = phys(0xf0941f, {
     roughness: 0.18,
     metalness: 0.1,
     clearcoat: 1,
-    emissive: 0x0e7f70,
+    emissive: 0x7a5510,
     emissiveIntensity: 0.5,
   });
-  const coralDropMat = phys(0xf7941d, {
+  const coralDropMat = phys(0xf0941f, {
     roughness: 0.25,
     metalness: 0.1,
     clearcoat: 1,
@@ -412,7 +413,7 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
     const w = mount.clientWidth;
     const h = mount.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.25 : 1.75));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const halfFov = (30 * Math.PI) / 360;
@@ -425,8 +426,9 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   }
 
   function tick(now) {
-    rafId = requestAnimationFrame(tick);
     if (!active) return;
+    rafId = requestAnimationFrame(tick);
+    if (coarsePointer && now - lastNow < 32) return;
     const t = (now - clockStart) / 1000;
     const dt = Math.min(0.4, Math.max(0.001, (now - lastNow) / 1000));
     lastNow = now;
@@ -497,7 +499,7 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
       return;
     }
     cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(tick);
+    if (active) rafId = requestAnimationFrame(tick);
   }
 
   function setFill(value) {
@@ -508,12 +510,25 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
       curFill = targetFill;
       pourAmount = 0;
       applyFill(curFill);
-      render();
+      if (reducedMotion && active) render();
     }
   }
 
   const ro = new ResizeObserver(() => resize());
   ro.observe(mount);
+
+  function syncActivity() {
+    const next = inView && !document.hidden;
+    if (next === active) return;
+    active = next;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    if (active) {
+      lastNow = performance.now();
+      if (reducedMotion) render();
+      else rafId = requestAnimationFrame(tick);
+    }
+  }
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -521,7 +536,7 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
         entries.forEach((entry) => {
           inView = entry.isIntersecting;
         });
-        active = inView && !document.hidden;
+        syncActivity();
       },
       { rootMargin: "140px 0px 140px 0px", threshold: 0.01 }
     );
@@ -529,7 +544,7 @@ export function initRefillScene(mount, { reducedMotion = false } = {}) {
   }
 
   document.addEventListener("visibilitychange", () => {
-    active = inView && !document.hidden;
+    syncActivity();
   });
 
   requestAnimationFrame(start);

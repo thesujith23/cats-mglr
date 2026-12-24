@@ -1,0 +1,150 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/img/brands/credits.html",
+      "destination": "/credits",
+      "permanent": true
+    },
+    {
+      "source": "/sales.html",
+      "destination": "/sales",
+      "permanent": true
+    },
+    {
+      "source": "/sales/index.html",
+      "destination": "/sales",
+      "permanent": true
+    },
+    {
+      "source": "/laptops.html",
+      "destination": "/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/laptops/index.html",
+      "destination": "/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/printers.html",
+      "destination": "/printers",
+      "permanent": true
+    },
+    {
+      "source": "/printers/index.html",
+      "destination": "/printers",
+      "permanent": true
+    },
+    {
+      "source": "/parts.html",
+      "destination": "/parts",
+      "permanent": true
+    },
+    {
+      "source": "/parts/index.html",
+      "destination": "/parts",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/index.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/refills.html",
+      "destination": "/refills",
+      "permanent": true
+    },
+    {
+      "source": "/refills/index.html",
+      "destination": "/refills",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/sales",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/sales",
+      "permanent": true
+    },
+    {
+      "source": "/shop/index.html",
+      "destination": "/sales",
+      "permanent": true
+    },
+    {
+      "source": "/business",
+      "destination": "/laptops#pcs",
+      "permanent": true
+    },
+    {
+      "source": "/business.html",
+      "destination": "/laptops#pcs",
+      "permanent": true
+    },
+    {
+      "source": "/business/index.html",
+      "destination": "/laptops#pcs",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/service.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/service/index.html",
+      "destination": "/services",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sales",
+      "destination": "/sales/index.html"
+    },
+    {
+      "source": "/laptops",
+      "destination": "/laptops/index.html"
+    },
+    {
+      "source": "/printers",
+      "destination": "/printers/index.html"
+    },
+    {
+      "source": "/parts",
+      "destination": "/parts/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/refills",
+      "destination": "/refills/index.html"
+    },
+    {
+      "source": "/credits",
+      "destination": "/credits/index.html"
+    }
+  ]
+}
